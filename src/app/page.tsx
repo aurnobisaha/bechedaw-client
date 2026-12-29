@@ -7,6 +7,7 @@ import HowItWorks from "../components/home/HowItWorks";
 import WhyChooseUs from "../components/home/WhyChooseUs";
 import Testimonials from "../components/home/Testimonials";
 import CallToAction from "../components/home/CallToAction";
+import Footer from "../components/shared/Footer";
 export default function Home() {
   return (
     <>
@@ -20,6 +21,7 @@ export default function Home() {
         <Testimonials />
         <CallToAction />
       </main>
+        <Footer />
     </>
   );
 }
