@@ -22,6 +22,7 @@ export default function ListingsPage() {
   const [condition, setCondition] = useState("");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
+  const [sort, setSort] = useState("");
 
   const [listings, setListings] = useState<Listing[]>([]);
   const [loading, setLoading] = useState(true);
@@ -40,6 +41,7 @@ export default function ListingsPage() {
         if (condition) params.set("condition", condition);
         if (minPrice) params.set("minPrice", minPrice);
         if (maxPrice) params.set("maxPrice", maxPrice);
+        if (sort) params.set("sort", sort);
 
         const response = await fetch(
           `http://localhost:5000/api/listings?${params.toString()}`
@@ -59,7 +61,7 @@ export default function ListingsPage() {
     }, 400);
 
     return () => clearTimeout(timer);
-  }, [search, category, condition, minPrice, maxPrice]);
+  }, [search, category, condition, minPrice, maxPrice, sort]);
 
   return (
     <main className="min-h-screen bg-gray-50 px-4 py-12">
@@ -128,6 +130,17 @@ export default function ListingsPage() {
             placeholder="Maximum Price (৳)"
             className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-700 outline-none"
           />
+
+          <select
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+            className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-700 outline-none"
+          >
+            <option value="">Sort By</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="newest">Newest First</option>
+          </select>
         </div>
 
         {/* Listings */}
@@ -203,5 +216,6 @@ export default function ListingsPage() {
     </main>
   );
 }
+
 
 
