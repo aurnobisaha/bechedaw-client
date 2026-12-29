@@ -4,6 +4,7 @@ import Hero from "../components/home/Hero";
 import FeaturedListings from "../components/home/FeaturedListings";
 import Categories from "../components/home/Categories";
 import HowItWorks from "../components/home/HowItWorks";
+import WhyChooseUs from "../components/home/WhyChooseUs";
 export default function Home() {
   return (
     <>
@@ -13,6 +14,7 @@ export default function Home() {
         <FeaturedListings />
         <Categories />
         <HowItWorks />
+        <WhyChooseUs />
       </main>
     </>
   );
