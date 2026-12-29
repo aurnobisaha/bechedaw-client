@@ -20,6 +20,8 @@ export default function ListingsPage() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [condition, setCondition] = useState("");
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
 
   const [listings, setListings] = useState<Listing[]>([]);
   const [loading, setLoading] = useState(true);
@@ -36,6 +38,8 @@ export default function ListingsPage() {
         if (search) params.set("search", search);
         if (category) params.set("category", category);
         if (condition) params.set("condition", condition);
+        if (minPrice) params.set("minPrice", minPrice);
+        if (maxPrice) params.set("maxPrice", maxPrice);
 
         const response = await fetch(
           `http://localhost:5000/api/listings?${params.toString()}`
@@ -55,7 +59,7 @@ export default function ListingsPage() {
     }, 400);
 
     return () => clearTimeout(timer);
-  }, [search, category, condition]);
+  }, [search, category, condition, minPrice, maxPrice]);
 
   return (
     <main className="min-h-screen bg-gray-50 px-4 py-12">
@@ -72,7 +76,6 @@ export default function ListingsPage() {
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           <div className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm">
             <Search className="text-gray-400" size={20} />
-
             <input
               type="text"
               value={search}
@@ -107,6 +110,24 @@ export default function ListingsPage() {
             <option value="used">Used</option>
             <option value="refurbished">Refurbished</option>
           </select>
+
+          <input
+            type="number"
+            min="0"
+            value={minPrice}
+            onChange={(e) => setMinPrice(e.target.value)}
+            placeholder="Minimum Price (৳)"
+            className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-700 outline-none"
+          />
+
+          <input
+            type="number"
+            min="0"
+            value={maxPrice}
+            onChange={(e) => setMaxPrice(e.target.value)}
+            placeholder="Maximum Price (৳)"
+            className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-700 outline-none"
+          />
         </div>
 
         {/* Listings */}
@@ -182,4 +203,5 @@ export default function ListingsPage() {
     </main>
   );
 }
+
 
