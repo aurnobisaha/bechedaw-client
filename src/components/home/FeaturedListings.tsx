@@ -17,6 +17,13 @@ interface Listing {
   images: string[];
 }
 
+interface ListingsResponse {
+  listings: Listing[];
+  currentPage: number;
+  totalPages: number;
+  totalListings: number;
+}
+
 export default function FeaturedListings() {
   const [listings, setListings] = useState<Listing[]>([]);
   const [loading, setLoading] = useState(true);
@@ -26,15 +33,15 @@ export default function FeaturedListings() {
     async function getListings() {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/listings?status=approved&featured=true"
+          "http://localhost:5000/api/listings?featured=true&limit=4"
         );
 
         if (!response.ok) {
           throw new Error("Failed to load listings");
         }
 
-        const data = await response.json();
-        setListings(data);
+        const data: ListingsResponse = await response.json();
+        setListings(data.listings);
       } catch {
         setError("Could not load listings. Please try again later.");
       } finally {
@@ -48,7 +55,6 @@ export default function FeaturedListings() {
   return (
     <section className="bg-white px-5 py-16">
       <div className="mx-auto max-w-7xl">
-
         <div className="mb-10 text-center">
           <p className="font-semibold text-orange-500">
             Discover Great Deals
@@ -153,7 +159,6 @@ export default function FeaturedListings() {
             ))}
           </div>
         )}
-
       </div>
     </section>
   );

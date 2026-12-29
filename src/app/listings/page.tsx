@@ -16,6 +16,13 @@ interface Listing {
   images: string[];
 }
 
+interface ListingsResponse {
+  listings: Listing[];
+  currentPage: number;
+  totalPages: number;
+  totalListings: number;
+}
+
 export default function ListingsPage() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
@@ -23,8 +30,11 @@ export default function ListingsPage() {
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [sort, setSort] = useState("");
+  const [page, setPage] = useState(1);
 
   const [listings, setListings] = useState<Listing[]>([]);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalListings, setTotalListings] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -43,6 +53,9 @@ export default function ListingsPage() {
         if (maxPrice) params.set("maxPrice", maxPrice);
         if (sort) params.set("sort", sort);
 
+        params.set("page", String(page));
+        params.set("limit", "1");
+
         const response = await fetch(
           `http://localhost:5000/api/listings?${params.toString()}`
         );
@@ -51,8 +64,11 @@ export default function ListingsPage() {
           throw new Error("Failed to fetch listings");
         }
 
-        const data = await response.json();
-        setListings(data);
+        const data: ListingsResponse = await response.json();
+
+        setListings(data.listings);
+        setTotalPages(data.totalPages);
+        setTotalListings(data.totalListings);
       } catch {
         setError("Failed to load listings. Please try again.");
       } finally {
@@ -61,7 +77,11 @@ export default function ListingsPage() {
     }, 400);
 
     return () => clearTimeout(timer);
-  }, [search, category, condition, minPrice, maxPrice, sort]);
+  }, [search, category, condition, minPrice, maxPrice, sort, page]);
+
+  function resetPage() {
+    setPage(1);
+  }
 
   return (
     <main className="min-h-screen bg-gray-50 px-4 py-12">
@@ -81,7 +101,10 @@ export default function ListingsPage() {
             <input
               type="text"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                resetPage();
+              }}
               placeholder="Search products..."
               className="w-full bg-transparent text-gray-700 outline-none"
             />
@@ -89,7 +112,10 @@ export default function ListingsPage() {
 
           <select
             value={category}
-            onChange={(e) => setCategory(e.target.value)}
+            onChange={(e) => {
+              setCategory(e.target.value);
+              resetPage();
+            }}
             className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-700 outline-none"
           >
             <option value="">All Categories</option>
@@ -103,7 +129,10 @@ export default function ListingsPage() {
 
           <select
             value={condition}
-            onChange={(e) => setCondition(e.target.value)}
+            onChange={(e) => {
+              setCondition(e.target.value);
+              resetPage();
+            }}
             className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-700 outline-none"
           >
             <option value="">All Conditions</option>
@@ -117,7 +146,10 @@ export default function ListingsPage() {
             type="number"
             min="0"
             value={minPrice}
-            onChange={(e) => setMinPrice(e.target.value)}
+            onChange={(e) => {
+              setMinPrice(e.target.value);
+              resetPage();
+            }}
             placeholder="Minimum Price (৳)"
             className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-700 outline-none"
           />
@@ -126,14 +158,20 @@ export default function ListingsPage() {
             type="number"
             min="0"
             value={maxPrice}
-            onChange={(e) => setMaxPrice(e.target.value)}
+            onChange={(e) => {
+              setMaxPrice(e.target.value);
+              resetPage();
+            }}
             placeholder="Maximum Price (৳)"
             className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-700 outline-none"
           />
 
           <select
             value={sort}
-            onChange={(e) => setSort(e.target.value)}
+            onChange={(e) => {
+              setSort(e.target.value);
+              resetPage();
+            }}
             className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-700 outline-none"
           >
             <option value="">Sort By</option>
@@ -145,9 +183,13 @@ export default function ListingsPage() {
 
         {/* Listings */}
         <section className="mt-10">
-          <h2 className="mb-6 text-2xl font-semibold text-gray-900">
+          <h2 className="mb-2 text-2xl font-semibold text-gray-900">
             Available Products
           </h2>
+
+          <p className="mb-6 text-sm text-gray-500">
+            {totalListings} products found
+          </p>
 
           {loading && (
             <p className="text-gray-500">Loading listings...</p>
@@ -211,11 +253,37 @@ export default function ListingsPage() {
               ))}
             </div>
           )}
+
+          {/* Pagination */}
+          {!loading && !error && totalPages > 1 && (
+            <div className="mt-10 flex items-center justify-center gap-4">
+              <button
+                onClick={() => setPage((prev) => prev - 1)}
+                disabled={page === 1}
+                className="rounded-lg border border-gray-300 bg-white px-5 py-2 text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Previous
+              </button>
+
+              <span className="text-sm font-medium text-gray-700">
+                Page {page} of {totalPages}
+              </span>
+
+              <button
+                onClick={() => setPage((prev) => prev + 1)}
+                disabled={page === totalPages}
+                className="rounded-lg border border-gray-300 bg-white px-5 py-2 text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Next
+              </button>
+            </div>
+          )}
         </section>
       </div>
     </main>
   );
 }
+
 
 
 
