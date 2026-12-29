@@ -6,6 +6,7 @@ import Categories from "../components/home/Categories";
 import HowItWorks from "../components/home/HowItWorks";
 import WhyChooseUs from "../components/home/WhyChooseUs";
 import Testimonials from "../components/home/Testimonials";
+import CallToAction from "../components/home/CallToAction";
 export default function Home() {
   return (
     <>
@@ -17,6 +18,7 @@ export default function Home() {
         <HowItWorks />
         <WhyChooseUs />
         <Testimonials />
+        <CallToAction />
       </main>
     </>
   );
