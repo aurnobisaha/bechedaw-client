@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Search } from "lucide-react";
 
 interface Listing {
@@ -54,7 +55,7 @@ export default function ListingsPage() {
         if (sort) params.set("sort", sort);
 
         params.set("page", String(page));
-        params.set("limit", "1");
+        params.set("limit", "6");
 
         const response = await fetch(
           `http://localhost:5000/api/listings?${params.toString()}`
@@ -248,6 +249,13 @@ export default function ListingsPage() {
                         {listing.location}
                       </span>
                     </div>
+
+                    <Link
+                      href={`/listings/${listing._id}`}
+                      className="mt-5 block rounded-lg bg-orange-500 px-4 py-3 text-center font-medium text-white transition hover:bg-orange-600"
+                    >
+                      View Details
+                    </Link>
                   </div>
                 </div>
               ))}
@@ -283,6 +291,7 @@ export default function ListingsPage() {
     </main>
   );
 }
+
 
 
 
