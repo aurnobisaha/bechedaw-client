@@ -5,6 +5,7 @@ import FeaturedListings from "../components/home/FeaturedListings";
 import Categories from "../components/home/Categories";
 import HowItWorks from "../components/home/HowItWorks";
 import WhyChooseUs from "../components/home/WhyChooseUs";
+import Testimonials from "../components/home/Testimonials";
 export default function Home() {
   return (
     <>
@@ -15,6 +16,7 @@ export default function Home() {
         <Categories />
         <HowItWorks />
         <WhyChooseUs />
+        <Testimonials />
       </main>
     </>
   );
