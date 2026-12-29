@@ -137,8 +137,8 @@ export default function ListingsPage() {
             className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-700 outline-none"
           >
             <option value="">Sort By</option>
-            <option value="price-low">Price: Low to High</option>
-            <option value="price-high">Price: High to Low</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
             <option value="newest">Newest First</option>
           </select>
         </div>
