@@ -18,6 +18,9 @@ interface Listing {
 
 export default function ListingsPage() {
   const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("");
+  const [condition, setCondition] = useState("");
+
   const [listings, setListings] = useState<Listing[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -28,8 +31,14 @@ export default function ListingsPage() {
         setLoading(true);
         setError("");
 
+        const params = new URLSearchParams();
+
+        if (search) params.set("search", search);
+        if (category) params.set("category", category);
+        if (condition) params.set("condition", condition);
+
         const response = await fetch(
-          `http://localhost:5000/api/listings?search=${encodeURIComponent(search)}`
+          `http://localhost:5000/api/listings?${params.toString()}`
         );
 
         if (!response.ok) {
@@ -46,7 +55,7 @@ export default function ListingsPage() {
     }, 400);
 
     return () => clearTimeout(timer);
-  }, [search]);
+  }, [search, category, condition]);
 
   return (
     <main className="min-h-screen bg-gray-50 px-4 py-12">
@@ -59,8 +68,8 @@ export default function ListingsPage() {
           Find the perfect pre-owned items from our community.
         </p>
 
-        {/* Search Bar */}
-        <div className="mt-8 max-w-2xl">
+        {/* Search and Filters */}
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
           <div className="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm">
             <Search className="text-gray-400" size={20} />
 
@@ -72,6 +81,32 @@ export default function ListingsPage() {
               className="w-full bg-transparent text-gray-700 outline-none"
             />
           </div>
+
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-700 outline-none"
+          >
+            <option value="">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Vehicles">Vehicles</option>
+            <option value="Books">Books</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Home Appliances">Home Appliances</option>
+          </select>
+
+          <select
+            value={condition}
+            onChange={(e) => setCondition(e.target.value)}
+            className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-gray-700 outline-none"
+          >
+            <option value="">All Conditions</option>
+            <option value="new">New</option>
+            <option value="like-new">Like New</option>
+            <option value="used">Used</option>
+            <option value="refurbished">Refurbished</option>
+          </select>
         </div>
 
         {/* Listings */}
@@ -89,9 +124,7 @@ export default function ListingsPage() {
           )}
 
           {!loading && !error && listings.length === 0 && (
-            <p className="text-gray-500">
-              No listings found.
-            </p>
+            <p className="text-gray-500">No listings found.</p>
           )}
 
           {!loading && !error && listings.length > 0 && (
@@ -149,3 +182,4 @@ export default function ListingsPage() {
     </main>
   );
 }
+
